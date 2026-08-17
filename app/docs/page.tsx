@@ -15,6 +15,7 @@ const sections: DocsSection[] = [
   { id: "views", label: "Split & Grid Views", depth: 1 },
   { id: "hop-table", label: "Hop Table", depth: 1 },
   { id: "hop-inspector", label: "Hop Inspector", depth: 1 },
+  { id: "ip-info", label: "IP Geolocation", depth: 1 },
   { id: "charts", label: "Charts & Timeline", depth: 1 },
   { id: "advanced", label: "3. Advanced Usage" },
   { id: "target-directory", label: "Target Directory", depth: 1 },
@@ -234,7 +235,16 @@ export default function DocsPage() {
               latency spike events.
             </P>
 
-            <H3 id="charts">2.5 Charts & Timeline</H3>
+            <H3 id="ip-info">2.5 IP Geolocation</H3>
+            <P>
+              Open the IP Info card on any hop to resolve it further: a map
+              of the approximate location, ASN, ISP/organization, anycast
+              status, and city, region, and country. Useful for spotting
+              which network operator a slow hop belongs to without leaving
+              the app.
+            </P>
+
+            <H3 id="charts">2.6 Charts & Timeline</H3>
             <P>
               The live chart panel switches between latency, packet loss,
               jitter, and average latency per flow. Charts update in real

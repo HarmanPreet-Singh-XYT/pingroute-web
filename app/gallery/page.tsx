@@ -35,6 +35,22 @@ const shots = [
     description:
       "A 20-hop trace to google.com in dark mode, showing the Hop Inspector, Incident Log with 49 recorded events, and the packet loss trend chart.",
   },
+  {
+    src: "/images/screenshot-5.png",
+    w: 1591,
+    h: 859,
+    title: "IP Geolocation Lookup (Light)",
+    description:
+      "The IP Info card for a hop on the route to claude.ai, showing a map, ASN, ISP/organization, anycast status, and city, region, and country.",
+  },
+  {
+    src: "/images/screenshot-6.png",
+    w: 1594,
+    h: 866,
+    title: "IP Geolocation Lookup (Dark)",
+    description:
+      "The same IP Info lookup in dark mode, resolving a hop on the route to google.com to its ASN, ISP, and location.",
+  },
 ];
 
 export default function GalleryPage() {

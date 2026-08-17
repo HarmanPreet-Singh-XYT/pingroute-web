@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Layers, SplitSquareHorizontal, Table2, Gauge, LineChart, Search, History, FolderHeart, Share2, type LucideIcon } from "lucide-react";
+import { ArrowRight, Layers, SplitSquareHorizontal, Table2, Gauge, LineChart, Search, Globe, History, FolderHeart, Share2, type LucideIcon } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
@@ -73,6 +73,17 @@ const sections: Section[] = [
     imageH: 2130,
     alt: "PingRoute hop inspector panel showing per-hop jitter, latency, and packet statistics",
     align: "left" as const,
+  },
+  {
+    icon: Globe,
+    title: "IP Geolocation Lookup",
+    description:
+      "Click a hop's IP to open its IP Info card: a map, ASN, ISP/organization, anycast status, and city, region, and country — resolved without leaving the app.",
+    image: "/images/screenshot-6.png",
+    imageW: 1594,
+    imageH: 866,
+    alt: "PingRoute IP Info card showing a map, ASN, ISP, and location for a hop, in dark mode",
+    align: "right" as const,
   },
   {
     icon: FolderHeart,

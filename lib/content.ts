@@ -73,6 +73,12 @@ export const coreFeatures = [
       "Inspect network interfaces, gateway, and DNS in one click. Export telemetry as MTR-style ASCII, CSV, or structured JSON. Share a flow snapshot as an image.",
     icon: "Share2",
   },
+  {
+    title: "IP Geolocation Lookup",
+    description:
+      "Click any hop to see its IP Info card: a map, ASN, ISP/organization, anycast status, and city/region/country — resolved right from the hop table.",
+    icon: "Globe",
+  },
 ];
 
 export const comparisonRows: [string, string | boolean, string | boolean, string | boolean][] = [
