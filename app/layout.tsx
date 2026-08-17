@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -19,9 +20,8 @@ export const metadata: Metadata = {
   },
   description:
     "PingRoute is a modern, high-performance network diagnostic and multi-flow telemetry tool. Real-time ping, traceroute, jitter, and packet loss visualization for macOS, Windows, Linux, and mobile.",
-  metadataBase: new URL("https://pingroute.app"),
+  metadataBase: new URL("https://pingroute.harmanita.com"),
   alternates: { canonical: "/" },
-  icons: { icon: "/images/icon.png" },
   openGraph: {
     title: "PingRoute — Multi-Flow Network Diagnostics",
     description:
@@ -60,6 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground">
         {children}
+        <Analytics />
       </body>
     </html>
   );

@@ -28,6 +28,7 @@ import { GITHUB_URL, MS_STORE_URL } from "@/lib/links";
 import { coreFeatures, platforms, shortcuts, techStack, comparisonRows } from "@/lib/content";
 import PingDashboard from "@/components/PingDashboard";
 import { AnimateOnScroll, StaggerChildren, FloatingOrb, AnimatedCounter } from "@/components/motion";
+import { softwareApplicationJsonLd } from "@/lib/seo";
 
 const featureIcons: Record<string, LucideIcon> = {
   Layers,
@@ -94,6 +95,12 @@ const showcaseItems = [
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(softwareApplicationJsonLd()),
+        }}
+      />
       <Navbar />
       <main className="flex-1 overflow-x-clip pt-16">
         {/* Hero */}
