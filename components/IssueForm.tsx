@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { buildIssueUrl } from "@/lib/github-issue";
+import { useTranslation } from 'react-i18next';
 
 export type IssueField = {
   name: string;
@@ -27,6 +28,7 @@ export default function IssueForm({
   buildBody: (values: Record<string, string>) => string;
   submitLabel?: string;
 }) {
+  const { t } = useTranslation();
   const [values, setValues] = useState<Record<string, string>>(() =>
     Object.fromEntries(fields.map((f) => [f.name, f.options?.[0] ?? ""]))
   );
@@ -60,7 +62,7 @@ export default function IssueForm({
               {field.label}
               {field.required && <span className="text-accent"> *</span>}
             </label>
-            {field.type === "textarea" ? (
+            {field.type === t('issueformTextarea') ? (
               <textarea
                 id={field.name}
                 required={field.required}
@@ -70,7 +72,7 @@ export default function IssueForm({
                 onChange={(e) => handleChange(field.name, e.target.value)}
                 className="w-full resize-y rounded-lg border border-border bg-surface-2 px-3.5 py-2.5 text-sm outline-none transition focus:border-accent"
               />
-            ) : field.type === "select" ? (
+            ) : field.type === t('issueformSelect') ? (
               <select
                 id={field.name}
                 value={values[field.name] ?? ""}
@@ -105,10 +107,7 @@ export default function IssueForm({
         {submitLabel}
         <ArrowUpRight className="h-4 w-4" />
       </button>
-      <p className="mt-3 text-xs text-muted">
-        Opens a pre-filled GitHub issue in a new tab. You&apos;ll need a
-        GitHub account to submit it.
-      </p>
+      <p className="mt-3 text-xs text-muted">{t('opensAPreFilledGithub')}</p>
     </form>
   );
 }
