@@ -1,8 +1,11 @@
+'use client';
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Layers, SplitSquareHorizontal, Table2, Gauge, LineChart, Search, Globe, History, FolderHeart, Share2, type LucideIcon } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { useTranslation } from 'react-i18next';
 
 type Section = {
   icon: LucideIcon;
@@ -109,20 +112,15 @@ const sections: Section[] = [
 ];
 
 export default function FeaturesPage() {
+  const { t } = useTranslation();
   return (
     <>
       <Navbar />
       <main className="flex-1 pt-16">
         <section className="bg-grid glow border-b border-border">
           <div className="mx-auto max-w-4xl px-6 py-20 text-center sm:py-28">
-            <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-              Everything you need to diagnose a network
-            </h1>
-            <p className="mx-auto mt-5 max-w-xl text-base text-muted sm:text-lg">
-              PingRoute goes past a single traceroute — it&apos;s a workspace
-              for watching many routes at once and understanding exactly
-              where they degrade.
-            </p>
+            <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{t('everythingYouNeedToDiagnose')}</h1>
+            <p className="mx-auto mt-5 max-w-xl text-base text-muted sm:text-lg">{t('pingrouteGoesPastASingle')}</p>
           </div>
         </section>
 
@@ -170,23 +168,17 @@ export default function FeaturesPage() {
 
         <section className="border-t border-border">
           <div className="mx-auto max-w-6xl px-6 py-20 text-center">
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              Ready to see it on your own network?
-            </h2>
+            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t('pageReadytoseeiton')}</h2>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Link
                 href="/download"
                 className="flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-[#04211f] transition hover:bg-accent-2"
-              >
-                Download PingRoute
-                <ArrowRight className="h-4 w-4" />
+              >{t('downloadPingroute')}<ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/gallery"
                 className="flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-medium text-foreground/90 transition hover:border-accent/50 hover:text-accent"
-              >
-                Browse the gallery
-              </Link>
+              >{t('browseTheGallery')}</Link>
             </div>
           </div>
         </section>

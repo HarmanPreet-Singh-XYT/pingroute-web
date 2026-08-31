@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { Moon, Sun, Download, Menu, X } from "lucide-react";
 import { GithubIcon } from "@/components/icons";
 import { GITHUB_URL } from "@/lib/links";
+import { useTranslation } from 'react-i18next';
 
 const navLinks = [
   { name: "Features", href: "/features" },
@@ -34,6 +35,7 @@ function getIsDarkServerSnapshot() {
 }
 
 export default function Navbar() {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const isDark = useSyncExternalStore(
@@ -82,15 +84,13 @@ export default function Navbar() {
         <Link href="/" className="flex items-center gap-2.5">
           <Image
             src="/images/icon.png"
-            alt="PingRoute"
+            alt={t('navbarAltpingroute')}
             width={28}
             height={28}
             className="rounded-md"
             priority
           />
-          <span className="text-sm font-semibold tracking-tight">
-            PingRoute
-          </span>
+          <span className="text-sm font-semibold tracking-tight">{t('navbarPingroute')}</span>
         </Link>
 
         <div className="hidden items-center gap-1 lg:flex">
@@ -116,19 +116,15 @@ export default function Navbar() {
             rel="noreferrer"
             className="hidden items-center gap-2 rounded-full border border-border px-3.5 py-1.5 text-sm text-foreground/90 transition hover:border-accent/50 hover:text-accent sm:flex"
           >
-            <GithubIcon className="h-4 w-4" />
-            GitHub
-          </a>
+            <GithubIcon className="h-4 w-4" />{t('navbarGithub')}</a>
           <Link
             href="/download"
             className="hidden items-center gap-2 rounded-full bg-accent px-3.5 py-1.5 text-sm font-medium text-[#04211f] transition hover:bg-accent-2 sm:flex"
           >
-            <Download className="h-4 w-4" />
-            Download
-          </Link>
+            <Download className="h-4 w-4" />{t('navbarDownload')}</Link>
           <button
             onClick={toggleTheme}
-            aria-label="Toggle theme"
+            aria-label={t('ariaLabelToggleTheme')}
             className="rounded-lg p-2 text-muted transition hover:bg-surface-2 hover:text-foreground"
           >
             {mounted && isDark ? (
@@ -139,7 +135,7 @@ export default function Navbar() {
           </button>
           <button
             onClick={() => setIsOpen((v) => !v)}
-            aria-label="Toggle menu"
+            aria-label={t('ariaLabelToggleMenu')}
             className="rounded-lg p-2 text-muted transition hover:bg-surface-2 hover:text-foreground lg:hidden"
           >
             {isOpen ? (
@@ -173,16 +169,12 @@ export default function Navbar() {
               rel="noreferrer"
               className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-muted transition hover:bg-surface-2 hover:text-foreground"
             >
-              <GithubIcon className="h-4 w-4" />
-              GitHub
-            </a>
+              <GithubIcon className="h-4 w-4" />{t('navbarGithub')}</a>
             <Link
               href="/download"
               className="mt-2 flex items-center justify-center gap-2 rounded-full bg-accent px-4 py-2.5 text-sm font-medium text-[#04211f]"
             >
-              <Download className="h-4 w-4" />
-              Download
-            </Link>
+              <Download className="h-4 w-4" />{t('navbarDownload')}</Link>
           </div>
         </div>
       )}

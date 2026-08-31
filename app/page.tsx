@@ -1,3 +1,5 @@
+'use client';
+
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -29,6 +31,7 @@ import { coreFeatures, platforms, shortcuts, techStack, comparisonRows } from "@
 import PingDashboard from "@/components/PingDashboard";
 import { AnimateOnScroll, StaggerChildren, FloatingOrb, AnimatedCounter } from "@/components/motion";
 import { softwareApplicationJsonLd } from "@/lib/seo";
+import { useTranslation } from 'react-i18next';
 
 const featureIcons: Record<string, LucideIcon> = {
   Layers,
@@ -93,6 +96,7 @@ const showcaseItems = [
 ];
 
 export default function Home() {
+  const { t } = useTranslation();
   return (
     <>
       <script
@@ -112,25 +116,17 @@ export default function Home() {
           <div className="relative mx-auto max-w-6xl px-6 pt-20 pb-16 text-center sm:pt-28">
             <AnimateOnScroll direction="fade">
               <div className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs text-muted">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse-slow" />
-                100% local probing &mdash; no analytics, no remote logging
-              </div>
+                <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse-slow" />{t('localProbingMdashNoAnalytics')}</div>
             </AnimateOnScroll>
 
             <AnimateOnScroll delay={80}>
-              <h1 className="mx-auto max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
-                Trace every hop.{" "}
-                <span className="shimmer-text">Watch every flow.</span>
+              <h1 className="mx-auto max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">{t('pageTraceeveryhop')}{" "}
+                <span className="shimmer-text">{t('pageWatcheveryflow')}</span>
               </h1>
             </AnimateOnScroll>
 
             <AnimateOnScroll delay={160}>
-              <p className="mx-auto mt-5 max-w-xl text-base text-muted sm:text-lg">
-                PingRoute combines traceroute and real-time ping telemetry
-                into one fast, native app &mdash; multi-flow tabs,
-                split-screen comparison, jitter and packet loss
-                visualization, all running locally.
-              </p>
+              <p className="mx-auto mt-5 max-w-xl text-base text-muted sm:text-lg">{t('pingrouteCombinesTracerouteAndReal')}</p>
             </AnimateOnScroll>
 
             <AnimateOnScroll delay={240}>
@@ -141,18 +137,14 @@ export default function Home() {
                   rel="noreferrer"
                   className="group flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-[#04211f] shadow-lg shadow-accent/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-2 hover:shadow-xl hover:shadow-accent/30 active:translate-y-0"
                 >
-                  <WindowsIcon className="h-4 w-4" />
-                  Get it on Microsoft Store
-                </a>
+                  <WindowsIcon className="h-4 w-4" />{t('getItOnMicrosoftStore')}</a>
                 <a
                   href={GITHUB_URL}
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-medium text-foreground/90 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:text-accent active:translate-y-0"
                 >
-                  <GithubIcon className="h-4 w-4" />
-                  Build from source
-                </a>
+                  <GithubIcon className="h-4 w-4" />{t('buildFromSource')}</a>
               </div>
             </AnimateOnScroll>
 
@@ -186,33 +178,25 @@ export default function Home() {
                 <div className="text-3xl font-semibold mono-tabular">
                   <AnimatedCounter end={4} suffix="x" />
                 </div>
-                <div className="mt-1 text-xs text-muted">
-                  Targets monitored at once in Grid view
-                </div>
+                <div className="mt-1 text-xs text-muted">{t('targetsMonitoredAtOnceIn')}</div>
               </div>
               <div>
                 <div className="text-3xl font-semibold mono-tabular">
                   <AnimatedCounter end={5} />
                 </div>
-                <div className="mt-1 text-xs text-muted">
-                  Platforms: macOS, Windows, Linux, iOS, Android
-                </div>
+                <div className="mt-1 text-xs text-muted">{t('platformsMacosWindowsLinuxIos')}</div>
               </div>
               <div>
                 <div className="text-3xl font-semibold mono-tabular">
                   <AnimatedCounter end={3} />
                 </div>
-                <div className="mt-1 text-xs text-muted">
-                  Export formats: ASCII, CSV, JSON
-                </div>
+                <div className="mt-1 text-xs text-muted">{t('exportFormatsAsciiCsvJson')}</div>
               </div>
               <div>
                 <div className="text-3xl font-semibold mono-tabular">
                   <AnimatedCounter end={0} />
                 </div>
-                <div className="mt-1 text-xs text-muted">
-                  Bytes of telemetry sent off your device
-                </div>
+                <div className="mt-1 text-xs text-muted">{t('bytesOfTelemetrySentOff')}</div>
               </div>
             </StaggerChildren>
           </div>
@@ -222,13 +206,8 @@ export default function Home() {
         <section className="mx-auto max-w-6xl px-6 py-24">
           <AnimateOnScroll>
             <div className="mx-auto max-w-2xl text-center">
-              <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-                A closer look
-              </h2>
-              <p className="mt-4 text-muted">
-                Real screens from the real app &mdash; the detail is in the
-                hop tables, not the marketing copy.
-              </p>
+              <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{t('pageAcloserlook')}</h2>
+              <p className="mt-4 text-muted">{t('realScreensFromTheReal')}</p>
             </div>
           </AnimateOnScroll>
 
@@ -284,9 +263,7 @@ export default function Home() {
             <Link
               href="/gallery"
               className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
-            >
-              View full gallery
-              <ArrowRight className="h-4 w-4" />
+            >{t('viewFullGallery')}<ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </section>
@@ -296,14 +273,8 @@ export default function Home() {
           <div className="mx-auto max-w-6xl px-6 py-24">
             <AnimateOnScroll>
               <div className="mx-auto max-w-2xl text-center">
-                <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-                  Built for people who read hop tables for fun
-                </h2>
-                <p className="mt-4 text-muted">
-                  Every feature is designed around one workflow: watch
-                  multiple network paths at once, and understand exactly
-                  where they break.
-                </p>
+                <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{t('builtForPeopleWhoRead')}</h2>
+                <p className="mt-4 text-muted">{t('everyFeatureIsDesignedAround')}</p>
               </div>
             </AnimateOnScroll>
             <StaggerChildren
@@ -335,9 +306,7 @@ export default function Home() {
               <Link
                 href="/features"
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
-              >
-                See all features
-                <ArrowRight className="h-4 w-4" />
+              >{t('pageSeeallfeatures')}<ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
@@ -347,23 +316,18 @@ export default function Home() {
         <section className="mx-auto max-w-6xl px-6 py-24">
           <AnimateOnScroll>
             <div className="mx-auto max-w-2xl text-center">
-              <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-                From zero to trace in seconds
-              </h2>
-              <p className="mt-4 text-muted">
-                No accounts, no config files &mdash; open the app and start
-                probing.
-              </p>
+              <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{t('fromZeroToTraceIn')}</h2>
+              <p className="mt-4 text-muted">{t('noAccountsNoConfigFiles')}</p>
             </div>
           </AnimateOnScroll>
 
           <div className="relative mt-16 grid grid-cols-1 gap-10 sm:grid-cols-4">
             <div className="absolute top-7 left-0 hidden h-px w-full bg-gradient-to-r from-transparent via-border to-transparent sm:block" />
             {[
-              { icon: Download, title: "Install", text: "Grab it from the Microsoft Store or build from source for macOS and Linux." },
-              { icon: Terminal, title: "Enter a target", text: "Type a hostname or IP, set your ping interval, and press start." },
-              { icon: Radar, title: "Watch it trace", text: "Hops populate live with min/max/avg/last latency and packet loss." },
-              { icon: GitBranch, title: "Compare & export", text: "Split, grid, inspect a hop, or export the run as CSV, JSON, or ASCII." },
+              { icon: Download, title: t('pageTitleinstall'), text: "Grab it from the Microsoft Store or build from source for macOS and Linux." },
+              { icon: Terminal, title: t('titleEnterATarget'), text: "Type a hostname or IP, set your ping interval, and press start." },
+              { icon: Radar, title: t('titleWatchItTrace'), text: "Hops populate live with min/max/avg/last latency and packet loss." },
+              { icon: GitBranch, title: t('titleCompareExport'), text: "Split, grid, inspect a hop, or export the run as CSV, JSON, or ASCII." },
             ].map((step, i) => (
               <AnimateOnScroll key={step.title} delay={i * 120}>
                 <div className="group relative flex flex-col items-center text-center">
@@ -385,13 +349,8 @@ export default function Home() {
           <div className="mx-auto max-w-5xl px-6 py-24">
             <AnimateOnScroll>
               <div className="mx-auto max-w-2xl text-center">
-                <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-                  More than a terminal command
-                </h2>
-                <p className="mt-4 text-muted">
-                  traceroute and ping are the foundation &mdash; PingRoute is
-                  the workspace built around them.
-                </p>
+                <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{t('moreThanATerminalCommand')}</h2>
+                <p className="mt-4 text-muted">{t('tracerouteAndPingAreThe')}</p>
               </div>
             </AnimateOnScroll>
 
@@ -400,18 +359,10 @@ export default function Home() {
                 <table className="w-full min-w-[640px] border-collapse text-sm">
                   <thead>
                     <tr className="border-b border-border bg-surface-2">
-                      <th className="p-4 text-left font-medium text-muted">
-                        Capability
-                      </th>
-                      <th className="bg-accent-soft p-4 text-center font-semibold text-accent">
-                        PingRoute
-                      </th>
-                      <th className="p-4 text-center font-medium text-muted">
-                        mtr
-                      </th>
-                      <th className="p-4 text-center font-medium text-muted">
-                        traceroute + ping
-                      </th>
+                      <th className="p-4 text-left font-medium text-muted">{t('pageCapability')}</th>
+                      <th className="bg-accent-soft p-4 text-center font-semibold text-accent">{t('pagePingroute')}</th>
+                      <th className="p-4 text-center font-medium text-muted">{t('pageMtr')}</th>
+                      <th className="p-4 text-center font-medium text-muted">{t('pageTracerouteping')}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -439,10 +390,7 @@ export default function Home() {
               </div>
             </AnimateOnScroll>
             <p className="mt-4 flex items-center gap-1.5 text-xs text-muted">
-              <Minus className="h-3 w-3" />
-              PingRoute doesn&apos;t replace mtr or traceroute &mdash; it
-              wraps the same probing techniques in a multi-flow GUI.
-            </p>
+              <Minus className="h-3 w-3" />{t('pingrouteDoesnTReplaceMtr')}</p>
           </div>
         </section>
 
@@ -450,13 +398,8 @@ export default function Home() {
         <section className="mx-auto max-w-6xl px-6 py-24">
           <AnimateOnScroll>
             <div className="mx-auto max-w-2xl text-center">
-              <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-                Keyboard-first
-              </h2>
-              <p className="mt-4 text-muted">
-                Every core action has a shortcut, so flow management never
-                interrupts the data.
-              </p>
+              <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{t('pageKeyboardfirst')}</h2>
+              <p className="mt-4 text-muted">{t('everyCoreActionHasA')}</p>
             </div>
           </AnimateOnScroll>
           <AnimateOnScroll delay={100}>
@@ -478,9 +421,7 @@ export default function Home() {
             <Link
               href="/shortcuts"
               className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
-            >
-              Full shortcuts reference
-              <ArrowRight className="h-4 w-4" />
+            >{t('fullShortcutsReference')}<ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </section>
@@ -494,18 +435,9 @@ export default function Home() {
               <div className="relative grid grid-cols-1 gap-12 lg:grid-cols-2">
                 <div>
                   <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-accent">
-                    <Waypoints className="h-3.5 w-3.5" />
-                    Open Source
-                  </div>
-                  <h2 className="mt-4 text-2xl font-semibold tracking-tight sm:text-3xl">
-                    Built in the open, LGPL-2.1 licensed
-                  </h2>
-                  <p className="mt-4 leading-relaxed text-zinc-400">
-                    Every line of PingRoute is on GitHub. There&apos;s no
-                    telemetry to audit because there isn&apos;t any &mdash;
-                    probing happens locally, and the code is there to prove
-                    it.
-                  </p>
+                    <Waypoints className="h-3.5 w-3.5" />{t('pageOpensource')}</div>
+                  <h2 className="mt-4 text-2xl font-semibold tracking-tight sm:text-3xl">{t('builtInTheOpenLgpl')}</h2>
+                  <p className="mt-4 leading-relaxed text-zinc-400">{t('everyLineOfPingrouteIs')}</p>
                   <div className="mt-8 flex flex-wrap gap-3">
                     <a
                       href={GITHUB_URL}
@@ -513,21 +445,15 @@ export default function Home() {
                       rel="noreferrer"
                       className="flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-zinc-900 transition hover:bg-zinc-200"
                     >
-                      <GithubIcon className="h-4 w-4" />
-                      View on GitHub
-                    </a>
+                      <GithubIcon className="h-4 w-4" />{t('pageViewongithub')}</a>
                     <Link
                       href="/about"
                       className="flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm font-medium text-zinc-300 transition hover:bg-white/10"
-                    >
-                      Why PingRoute
-                    </Link>
+                    >{t('pageWhypingroute')}</Link>
                   </div>
                 </div>
                 <div>
-                  <h3 className="mb-6 text-sm font-medium text-zinc-400">
-                    Built with
-                  </h3>
+                  <h3 className="mb-6 text-sm font-medium text-zinc-400">{t('pageBuiltwith')}</h3>
                   <StaggerChildren
                     className="grid grid-cols-2 gap-4"
                     staggerDelay={80}
@@ -558,20 +484,13 @@ export default function Home() {
           <section className="relative overflow-hidden bg-gradient-to-r from-accent-2 via-accent to-cyan-500 px-6 py-24 text-center text-[#04211f]">
             <div className="bg-grid absolute inset-0 opacity-20" />
             <div className="relative mx-auto max-w-2xl">
-              <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-                Ready to trace your network?
-              </h2>
-              <p className="mx-auto mt-4 max-w-md text-[#04211f]/80">
-                Free, open source, and 100% local. No account, no
-                subscription, no catch.
-              </p>
+              <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{t('readyToTraceYourNetwork')}</h2>
+              <p className="mx-auto mt-4 max-w-md text-[#04211f]/80">{t('freeOpenSourceAnd100')}</p>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                 <Link
                   href="/download"
                   className="flex items-center gap-2 rounded-full bg-[#04211f] px-5 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:shadow-xl"
-                >
-                  Download options
-                  <ArrowRight className="h-4 w-4" />
+                >{t('downloadOptions')}<ArrowRight className="h-4 w-4" />
                 </Link>
                 <a
                   href={GITHUB_URL}
@@ -579,9 +498,7 @@ export default function Home() {
                   rel="noreferrer"
                   className="flex items-center gap-2 rounded-full border border-[#04211f]/30 px-5 py-2.5 text-sm font-medium text-[#04211f] transition hover:-translate-y-0.5 hover:bg-[#04211f]/10"
                 >
-                  <GithubIcon className="h-4 w-4" />
-                  Star on GitHub
-                </a>
+                  <GithubIcon className="h-4 w-4" />{t('pageStarongithub')}</a>
               </div>
             </div>
           </section>
