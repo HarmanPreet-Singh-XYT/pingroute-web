@@ -1,6 +1,9 @@
+'use client';
+
 import Image from "next/image";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { useTranslation } from 'react-i18next';
 
 const shots = [
   {
@@ -54,19 +57,15 @@ const shots = [
 ];
 
 export default function GalleryPage() {
+  const { t } = useTranslation();
   return (
     <>
       <Navbar />
       <main className="flex-1 pt-16">
         <section className="bg-grid glow border-b border-border">
           <div className="mx-auto max-w-4xl px-6 py-20 text-center sm:py-24">
-            <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-              Gallery
-            </h1>
-            <p className="mx-auto mt-5 max-w-xl text-base text-muted sm:text-lg">
-              A closer look at PingRoute&apos;s interface across single-flow,
-              split, and grid layouts, in both light and dark mode.
-            </p>
+            <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{t('pageGallery')}</h1>
+            <p className="mx-auto mt-5 max-w-xl text-base text-muted sm:text-lg">{t('aCloserLookAtPingroute')}</p>
           </div>
         </section>
 
