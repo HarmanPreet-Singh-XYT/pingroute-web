@@ -1,8 +1,11 @@
+'use client';
+
 import { Apple, MonitorSmartphone, Terminal, Smartphone, CheckCircle2 } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { WindowsIcon, LinuxIcon } from "@/components/icons";
 import { GITHUB_URL, MS_STORE_URL } from "@/lib/links";
+import { useTranslation } from 'react-i18next';
 
 const store = {
   title: "Microsoft Store",
@@ -41,19 +44,15 @@ const mobilePlatforms = [
 ];
 
 export default function DownloadPage() {
+  const { t } = useTranslation();
   return (
     <>
       <Navbar />
       <main className="flex-1 pt-16">
         <section className="bg-grid glow border-b border-border">
           <div className="mx-auto max-w-4xl px-6 py-20 text-center sm:py-24">
-            <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-              Download PingRoute
-            </h1>
-            <p className="mx-auto mt-5 max-w-xl text-base text-muted sm:text-lg">
-              Free and open source under the LGPL-2.1 license. Available for
-              macOS, Windows, Linux, iOS, and Android.
-            </p>
+            <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{t('downloadPingroute')}</h1>
+            <p className="mx-auto mt-5 max-w-xl text-base text-muted sm:text-lg">{t('freeAndOpenSourceUnder')}</p>
           </div>
         </section>
 
@@ -84,28 +83,19 @@ export default function DownloadPage() {
         <section className="border-t border-border bg-surface/40">
           <div className="mx-auto max-w-6xl px-6 py-20">
             <div className="mx-auto max-w-2xl text-center">
-              <h2 className="text-3xl font-semibold tracking-tight">
-                Build from source
-              </h2>
-              <p className="mt-4 text-muted">
-                PingRoute is a Flutter application. Requires the{" "}
+              <h2 className="text-3xl font-semibold tracking-tight">{t('buildFromSource')}</h2>
+              <p className="mt-4 text-muted">{t('pingrouteIsAFlutterApplication')}{" "}
                 <a
                   href="https://docs.flutter.dev/get-started/install"
                   target="_blank"
                   rel="noreferrer"
                   className="text-accent hover:underline"
-                >
-                  Flutter SDK
-                </a>{" "}
-                (3.8.0 or newer) and a native build toolchain for your target
-                OS.
-              </p>
+                >{t('pageFluttersdk')}</a>{" "}{t('page80ornewerand')}</p>
             </div>
 
             <div className="mx-auto mt-10 max-w-2xl rounded-xl border border-border bg-surface p-6">
               <div className="flex items-center gap-2 text-sm font-medium">
-                <Terminal className="h-4 w-4 text-accent" />
-                Clone & install dependencies
+                <Terminal className="h-4 w-4 text-accent" />{t('cloneInstallDependencies')}
               </div>
               <pre className="mt-3 overflow-x-auto rounded-lg bg-background p-4 text-sm font-mono text-foreground/90">
 {`git clone ${GITHUB_URL}.git
@@ -136,8 +126,7 @@ flutter pub get`}
 
             <div className="mx-auto mt-10 max-w-2xl rounded-xl border border-border bg-surface p-6">
               <div className="flex items-center gap-2 text-sm font-medium">
-                <MonitorSmartphone className="h-4 w-4 text-accent" />
-                Mobile (iOS & Android)
+                <MonitorSmartphone className="h-4 w-4 text-accent" />{t('mobileIosAndroid')}
               </div>
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {mobilePlatforms.map((p) => (
@@ -155,10 +144,7 @@ flutter pub get`}
             <div className="mx-auto mt-6 max-w-2xl">
               <div className="flex items-start gap-2.5 rounded-xl border border-border bg-surface p-5 text-sm text-muted">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                <span>
-                  Run <code className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-foreground/90">flutter test</code> to
-                  execute the test suite after installing dependencies.
-                </span>
+                <span>{t('pageRun')}<code className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-foreground/90">flutter test</code>{t('toExecuteTheTestSuite')}</span>
               </div>
             </div>
           </div>

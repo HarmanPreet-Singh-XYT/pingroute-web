@@ -1,3 +1,5 @@
+'use client';
+
 import Link from "next/link";
 import { ShieldCheck, Layers3, PenTool, Gauge, ArrowRight } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
@@ -5,6 +7,7 @@ import Footer from "@/components/layout/Footer";
 import { GithubIcon } from "@/components/icons";
 import { GITHUB_URL } from "@/lib/links";
 import { techStack } from "@/lib/content";
+import { useTranslation } from 'react-i18next';
 
 const principles = [
   {
@@ -34,51 +37,28 @@ const principles = [
 ];
 
 export default function AboutPage() {
+  const { t } = useTranslation();
   return (
     <>
       <Navbar />
       <main className="flex-1 pt-16">
         <section className="bg-grid glow border-b border-border">
           <div className="mx-auto max-w-3xl px-6 py-20 text-center sm:py-24">
-            <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-              About PingRoute
-            </h1>
-            <p className="mx-auto mt-5 max-w-xl text-base text-muted sm:text-lg">
-              A modern, high-performance network diagnostic tool that
-              combines the route-tracing of <code className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-sm">traceroute</code>/
-              <code className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-sm">mtr</code> with real-time
-              multi-flow ping telemetry.
-            </p>
+            <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{t('pageAboutpingroute')}</h1>
+            <p className="mx-auto mt-5 max-w-xl text-base text-muted sm:text-lg">{t('aModernHighPerformanceNetwork')}<code className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-sm">{t('pageTraceroute')}</code>/
+              <code className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-sm">{t('pageMtr')}</code>{t('withRealTimeMultiFlow')}</p>
           </div>
         </section>
 
         <section className="mx-auto max-w-4xl px-6 py-20">
-          <h2 className="text-2xl font-semibold tracking-tight">
-            Why PingRoute
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-muted">
-            Diagnosing a flaky connection usually means running the same
-            traceroute or ping command against several hosts, in several
-            terminal tabs, trying to keep the numbers straight in your head.
-            PingRoute puts that entire workflow into one window: multiple
-            flows, split-screen and grid comparisons, live charts for
-            latency, jitter, and packet loss, and a hop inspector that
-            surfaces the metrics you&apos;d otherwise have to calculate yourself.
-          </p>
-          <p className="mt-4 text-base leading-relaxed text-muted">
-            It&apos;s built for the moments where you need to watch more than one
-            thing at once — comparing an ISP route against a VPN route,
-            checking whether a spike is local to one hop or affecting an
-            entire path, or keeping an eye on several remote hosts during an
-            incident.
-          </p>
+          <h2 className="text-2xl font-semibold tracking-tight">{t('pageWhypingroute')}</h2>
+          <p className="mt-4 text-base leading-relaxed text-muted">{t('diagnosingAFlakyConnectionUsually')}</p>
+          <p className="mt-4 text-base leading-relaxed text-muted">{t('pageItsbuiltforthe')}</p>
         </section>
 
         <section className="border-y border-border bg-surface/40">
           <div className="mx-auto max-w-6xl px-6 py-20">
-            <h2 className="text-center text-2xl font-semibold tracking-tight">
-              What guides the design
-            </h2>
+            <h2 className="text-center text-2xl font-semibold tracking-tight">{t('whatGuidesTheDesign')}</h2>
             <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2">
               {principles.map((p) => (
                 <div
@@ -99,16 +79,8 @@ export default function AboutPage() {
         </section>
 
         <section className="mx-auto max-w-4xl px-6 py-20">
-          <h2 className="text-2xl font-semibold tracking-tight">
-            Tech stack
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-muted">
-            PingRoute is written in Dart on Flutter, styled with Fluent UI
-            for a native-feeling desktop experience, and charts everything
-            with fl_chart. Network probing runs through dart_ping and
-            platform-level socket bindings, sandboxed on macOS rather than
-            shelling out to system binaries.
-          </p>
+          <h2 className="text-2xl font-semibold tracking-tight">{t('pageTechstack')}</h2>
+          <p className="mt-4 text-base leading-relaxed text-muted">{t('pingrouteIsWrittenInDart')}</p>
           <div className="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-4">
             {techStack.map((t) => (
               <div
@@ -124,13 +96,8 @@ export default function AboutPage() {
 
         <section className="border-t border-border">
           <div className="mx-auto max-w-6xl px-6 py-20 text-center">
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              Open source, LGPL-2.1 licensed
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-muted">
-              The full source is on GitHub — read it, build it, or open an
-              issue if something looks off.
-            </p>
+            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t('openSourceLgpl21')}</h2>
+            <p className="mx-auto mt-4 max-w-xl text-muted">{t('theFullSourceIsOn')}</p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <a
                 href={GITHUB_URL}
@@ -138,15 +105,11 @@ export default function AboutPage() {
                 rel="noreferrer"
                 className="flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-[#04211f] transition hover:bg-accent-2"
               >
-                <GithubIcon className="h-4 w-4" />
-                View on GitHub
-              </a>
+                <GithubIcon className="h-4 w-4" />{t('pageViewongithub')}</a>
               <Link
                 href="/download"
                 className="flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-medium text-foreground/90 transition hover:border-accent/50 hover:text-accent"
-              >
-                Download
-                <ArrowRight className="h-4 w-4" />
+              >{t('pageDownload')}<ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
