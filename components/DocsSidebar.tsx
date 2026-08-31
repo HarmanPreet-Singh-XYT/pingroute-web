@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Menu, X, BookOpen } from "lucide-react";
+import { useTranslation } from 'react-i18next';
 
 export type DocsSection = {
   id: string;
@@ -10,6 +11,7 @@ export type DocsSection = {
 };
 
 export default function DocsSidebar({ sections }: { sections: DocsSection[] }) {
+  const { t } = useTranslation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeId, setActiveId] = useState("");
 
@@ -40,12 +42,10 @@ export default function DocsSidebar({ sections }: { sections: DocsSection[] }) {
     <>
       <div className="sticky top-16 z-30 flex items-center justify-between border-b border-border bg-background/95 px-6 py-3 backdrop-blur lg:hidden">
         <span className="flex items-center gap-2 text-sm font-semibold">
-          <BookOpen className="h-4 w-4 text-accent" />
-          Docs
-        </span>
+          <BookOpen className="h-4 w-4 text-accent" />{t('docssidebarDocs')}</span>
         <button
           onClick={() => setMobileOpen((v) => !v)}
-          aria-label="Toggle docs navigation"
+          aria-label={t('ariaLabelToggleDocsNavigation')}
           className="rounded-lg p-1.5 text-muted hover:bg-surface-2 hover:text-foreground"
         >
           {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}

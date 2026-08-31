@@ -1,3 +1,5 @@
+'use client';
+
 import {
   Code2,
   Book,
@@ -13,6 +15,7 @@ import Footer from "@/components/layout/Footer";
 import { AnimateOnScroll, StaggerChildren } from "@/components/motion";
 import { GithubIcon } from "@/components/icons";
 import { GITHUB_URL } from "@/lib/links";
+import { useTranslation } from 'react-i18next';
 
 function CodeBlock({ children }: { children: React.ReactNode }) {
   return (
@@ -35,17 +38,16 @@ const ways = [
     ],
     gettingStarted: (
       <>
-        <p>1. Fork &amp; clone the repository.</p>
-        <p>2. Install the Flutter SDK, then:</p>
+        <p>{t('1ForkCloneTheRepository')}</p>
+        <p>{t('2InstallTheFlutterSdk')}</p>
         <CodeBlock>{`flutter pub get\nflutter run`}</CodeBlock>
-        <p>
-          3. Create a branch:{" "}
+        <p>{t('page3createabranch')}{" "}
           <code className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-accent">
             git checkout -b feature/my-feature
           </code>
         </p>
-        <p>4. Make changes, run `flutter test`.</p>
-        <p>5. Open a pull request with a clear description.</p>
+        <p>{t('4MakeChangesRunFlutter')}</p>
+        <p>{t('5OpenAPullRequest')}</p>
       </>
     ),
   },
@@ -60,9 +62,9 @@ const ways = [
     ],
     gettingStarted: (
       <>
-        <p>1. Identify a gap by reading the current docs.</p>
-        <p>2. Write clear content, include screenshots where useful.</p>
-        <p>3. Open a pull request against the repository.</p>
+        <p>{t('1IdentifyAGapBy')}</p>
+        <p>{t('2WriteClearContentInclude')}</p>
+        <p>{t('3OpenAPullRequest')}</p>
       </>
     ),
   },
@@ -78,20 +80,15 @@ const ways = [
     ],
     gettingStarted: (
       <>
-        <p>Check existing issues to avoid duplicates, then open a new one with:</p>
+        <p>{t('checkExistingIssuesToAvoid')}</p>
         <ul className="ml-5 list-disc space-y-1">
-          <li>A clear title</li>
-          <li>Steps to reproduce</li>
-          <li>Expected vs actual behavior</li>
-          <li>Your OS and PingRoute version</li>
+          <li>{t('pageAcleartitle')}</li>
+          <li>{t('stepsToReproduce')}</li>
+          <li>{t('expectedVsActualBehavior')}</li>
+          <li>{t('yourOsAndPingrouteVersion')}</li>
         </ul>
-        <p className="mt-2">
-          Or use the{" "}
-          <a href="/report-bug" className="text-accent hover:underline">
-            Report Bug
-          </a>{" "}
-          page to pre-fill an issue.
-        </p>
+        <p className="mt-2">{t('pageOrusethe')}{" "}
+          <a href="/report-bug" className="text-accent hover:underline">{t('pageReportbug')}</a>{" "}{t('pageToPreFillAn')}</p>
       </>
     ),
   },
@@ -105,14 +102,13 @@ const ways = [
       "Star the repo — it genuinely helps visibility",
     ],
     gettingStarted: (
-      <p>
-        No process here — just tell people about it if you find it useful.
-      </p>
+      <p>{t('noProcessHereJustTell')}</p>
     ),
   },
 ];
 
 export default function CommunityPage() {
+  const { t } = useTranslation();
   return (
     <>
       <Navbar />
@@ -120,26 +116,16 @@ export default function CommunityPage() {
         <section className="bg-grid glow border-b border-border">
           <div className="mx-auto max-w-3xl px-6 py-20 text-center sm:py-24">
             <div className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs text-muted">
-              <Sparkles className="h-3.5 w-3.5 text-accent" />
-              Open Source Community
-            </div>
-            <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-              Join the PingRoute community
-            </h1>
-            <p className="mx-auto mt-5 max-w-xl text-base text-muted sm:text-lg">
-              PingRoute is built in the open. Whether you write code, fix
-              docs, or just file a good bug report, there&apos;s a way to
-              help.
-            </p>
+              <Sparkles className="h-3.5 w-3.5 text-accent" />{t('openSourceCommunity')}</div>
+            <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{t('joinThePingrouteCommunity')}</h1>
+            <p className="mx-auto mt-5 max-w-xl text-base text-muted sm:text-lg">{t('pingrouteIsBuiltInThe')}</p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <a
                 href={`${GITHUB_URL}/issues`}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-[#04211f] transition hover:bg-accent-2"
-              >
-                Browse open issues
-                <ArrowRight className="h-4 w-4" />
+              >{t('browseOpenIssues')}<ArrowRight className="h-4 w-4" />
               </a>
               <a
                 href={GITHUB_URL}
@@ -147,9 +133,7 @@ export default function CommunityPage() {
                 rel="noreferrer"
                 className="flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-medium text-foreground/90 transition hover:border-accent/50 hover:text-accent"
               >
-                <GithubIcon className="h-4 w-4" />
-                GitHub Repo
-              </a>
+                <GithubIcon className="h-4 w-4" />{t('pageGithubrepo')}</a>
             </div>
           </div>
         </section>
@@ -157,12 +141,8 @@ export default function CommunityPage() {
         <section className="mx-auto max-w-6xl px-6 py-24">
           <AnimateOnScroll>
             <div className="mx-auto max-w-2xl text-center">
-              <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-                Ways to contribute
-              </h2>
-              <p className="mt-4 text-muted">
-                Pick whatever matches your skills and time.
-              </p>
+              <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{t('waysToContribute')}</h2>
+              <p className="mt-4 text-muted">{t('pickWhateverMatchesYourSkills')}</p>
             </div>
           </AnimateOnScroll>
 
@@ -181,9 +161,7 @@ export default function CommunityPage() {
                   </div>
                   <div className="grid grid-cols-1 gap-8 p-6 lg:grid-cols-2">
                     <div>
-                      <h4 className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted">
-                        What you can do
-                      </h4>
+                      <h4 className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted">{t('pageWhatyoucando')}</h4>
                       <ul className="space-y-2.5">
                         {w.whatToDo.map((item) => (
                           <li
@@ -197,9 +175,7 @@ export default function CommunityPage() {
                       </ul>
                     </div>
                     <div>
-                      <h4 className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted">
-                        Getting started
-                      </h4>
+                      <h4 className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted">{t('pageGettingstarted')}</h4>
                       <div className="space-y-2 text-sm leading-relaxed text-muted [&_a]:text-accent">
                         {w.gettingStarted}
                       </div>
@@ -219,15 +195,9 @@ export default function CommunityPage() {
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft">
                   <ShieldCheck className="h-5 w-5 text-accent" />
                 </div>
-                <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-                  Code of Conduct
-                </h2>
+                <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t('pageCodeofconduct')}</h2>
               </div>
-              <p className="mb-8 leading-relaxed text-muted">
-                PingRoute is committed to a welcoming, inclusive environment
-                for everyone, regardless of experience level, background, or
-                identity.
-              </p>
+              <p className="mb-8 leading-relaxed text-muted">{t('pingrouteIsCommittedToA')}</p>
             </AnimateOnScroll>
 
             <StaggerChildren
@@ -237,60 +207,44 @@ export default function CommunityPage() {
             >
               <div className="rounded-xl border border-accent/30 bg-accent-soft p-6">
                 <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold text-accent">
-                  <CheckCircle2 className="h-4 w-4" />
-                  Expected behavior
-                </h3>
+                  <CheckCircle2 className="h-4 w-4" />{t('expectedBehavior')}</h3>
                 <ul className="space-y-2 text-sm text-foreground/80">
-                  <li>Be respectful and considerate</li>
-                  <li>Use welcoming, inclusive language</li>
-                  <li>Accept constructive criticism gracefully</li>
-                  <li>Focus on what&apos;s best for the project</li>
+                  <li>{t('beRespectfulAndConsiderate')}</li>
+                  <li>{t('useWelcomingInclusiveLanguage')}</li>
+                  <li>{t('acceptConstructiveCriticismGracefully')}</li>
+                  <li>{t('focusOnWhatSBest')}</li>
                 </ul>
               </div>
               <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-6">
                 <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold text-red-500">
-                  <ShieldCheck className="h-4 w-4" />
-                  Unacceptable behavior
-                </h3>
+                  <ShieldCheck className="h-4 w-4" />{t('unacceptableBehavior')}</h3>
                 <ul className="space-y-2 text-sm text-foreground/80">
-                  <li>Harassment or discrimination of any kind</li>
-                  <li>Trolling, insulting, or derogatory comments</li>
-                  <li>Personal or political attacks</li>
-                  <li>Publishing others&apos; private information</li>
+                  <li>{t('harassmentOrDiscriminationOfAny')}</li>
+                  <li>{t('trollingInsultingOrDerogatoryComments')}</li>
+                  <li>{t('personalOrPoliticalAttacks')}</li>
+                  <li>{t('publishingOthersPrivateInformation')}</li>
                 </ul>
               </div>
             </StaggerChildren>
 
             <AnimateOnScroll delay={100}>
-              <p className="mt-8 rounded-xl border border-border bg-surface px-5 py-4 text-sm italic text-muted">
-                Violations can be reported via the{" "}
-                <a href="/contact" className="text-accent hover:underline">
-                  Contact page
-                </a>
-                . All reports are taken seriously.
-              </p>
+              <p className="mt-8 rounded-xl border border-border bg-surface px-5 py-4 text-sm italic text-muted">{t('violationsCanBeReportedVia')}{" "}
+                <a href="/contact" className="text-accent hover:underline">{t('pageContactpage')}</a>{t('allReportsAreTakenSeriously')}</p>
             </AnimateOnScroll>
           </div>
         </section>
 
         <section className="mx-auto max-w-4xl px-6 py-24 text-center">
           <AnimateOnScroll>
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              Every contribution matters
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-muted">
-              Whether it&apos;s a pull request, a well-written bug report, or
-              a typo fix — it all helps.
-            </p>
+            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t('everyContributionMatters')}</h2>
+            <p className="mx-auto mt-4 max-w-xl text-muted">{t('whetherItSAPull')}</p>
             <div className="mt-8">
               <a
                 href={`${GITHUB_URL}/issues`}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-[#04211f] transition hover:bg-accent-2"
-              >
-                Browse open issues
-                <ArrowRight className="h-4 w-4" />
+              >{t('browseOpenIssues')}<ArrowRight className="h-4 w-4" />
               </a>
             </div>
           </AnimateOnScroll>
