@@ -7,6 +7,7 @@ import Footer from "@/components/layout/Footer";
 import IssueForm, { type IssueField } from "@/components/IssueForm";
 import { AnimateOnScroll } from "@/components/motion";
 import { GITHUB_URL, CONTACT_EMAIL } from "@/lib/links";
+import { useTranslation } from 'react-i18next';
 
 const fields: IssueField[] = [
   { name: "subject", label: "Subject", type: "text", required: true, placeholder: "What's this about?" },
@@ -51,6 +52,7 @@ const otherPaths = [
 ];
 
 export default function ContactPage() {
+  const { t } = useTranslation();
   return (
     <>
       <Navbar />
@@ -58,17 +60,9 @@ export default function ContactPage() {
         <section className="bg-grid glow border-b border-border">
           <div className="mx-auto max-w-3xl px-6 py-20 text-center sm:py-24">
             <div className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs text-muted">
-              <Mail className="h-3.5 w-3.5 text-accent" />
-              Get in touch
-            </div>
-            <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-              Contact
-            </h1>
-            <p className="mx-auto mt-5 max-w-xl text-base text-muted sm:text-lg">
-              Questions, ideas, or anything else that doesn&apos;t fit a bug
-              report — this opens a GitHub issue so it&apos;s tracked in the
-              open.
-            </p>
+              <Mail className="h-3.5 w-3.5 text-accent" />{t('pageGetintouch')}</div>
+            <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{t('pageContact')}</h1>
+            <p className="mx-auto mt-5 max-w-xl text-base text-muted sm:text-lg">{t('questionsIdeasOrAnythingElse')}</p>
           </div>
         </section>
 
@@ -83,10 +77,8 @@ export default function ContactPage() {
                   <Mail className="h-4 w-4 text-accent" />
                 </div>
                 <div>
-                  <div className="text-sm font-medium">Prefer email?</div>
-                  <div className="text-xs text-muted">
-                    For anything private, sensitive, or security-related.
-                  </div>
+                  <div className="text-sm font-medium">{t('pagePreferemail')}</div>
+                  <div className="text-xs text-muted">{t('forAnythingPrivateSensitiveOr')}</div>
                 </div>
               </div>
               <span className="shrink-0 font-mono text-sm text-accent">
@@ -124,25 +116,19 @@ export default function ContactPage() {
           </AnimateOnScroll>
 
           <AnimateOnScroll delay={160}>
-            <p className="mt-10 text-center text-sm text-muted">
-              Prefer to browse instead?{" "}
+            <p className="mt-10 text-center text-sm text-muted">{t('preferToBrowseInstead')}{" "}
               <a
                 href={`${GITHUB_URL}/discussions`}
                 target="_blank"
                 rel="noreferrer"
                 className="text-accent hover:underline"
-              >
-                GitHub Discussions
-              </a>{" "}
-              or{" "}
+              >{t('githubDiscussions')}</a>{" "}{t('pageOr')}{" "}
               <a
                 href={`${GITHUB_URL}/issues`}
                 target="_blank"
                 rel="noreferrer"
                 className="text-accent hover:underline"
-              >
-                existing issues
-              </a>
+              >{t('pageExistingissues')}</a>
               .
             </p>
           </AnimateOnScroll>

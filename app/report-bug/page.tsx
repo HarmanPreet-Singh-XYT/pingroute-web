@@ -6,6 +6,7 @@ import Footer from "@/components/layout/Footer";
 import IssueForm, { type IssueField } from "@/components/IssueForm";
 import { AnimateOnScroll } from "@/components/motion";
 import { GITHUB_URL, CONTACT_EMAIL } from "@/lib/links";
+import { useTranslation } from 'react-i18next';
 
 const severities = [
   { level: "Critical", color: "#ef4444", desc: "App won't launch, crashes, or data loss." },
@@ -54,6 +55,7 @@ ${v.actual || "_"}
 }
 
 export default function ReportBugPage() {
+  const { t } = useTranslation();
   return (
     <>
       <Navbar />
@@ -61,16 +63,9 @@ export default function ReportBugPage() {
         <section className="bg-grid glow border-b border-border">
           <div className="mx-auto max-w-3xl px-6 py-20 text-center sm:py-24">
             <div className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs text-muted">
-              <Bug className="h-3.5 w-3.5 text-accent" />
-              Help us improve
-            </div>
-            <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-              Report a bug
-            </h1>
-            <p className="mx-auto mt-5 max-w-xl text-base text-muted sm:text-lg">
-              Found something that isn&apos;t working right? A clear report
-              is the fastest way to get it fixed.
-            </p>
+              <Bug className="h-3.5 w-3.5 text-accent" />{t('pageHelpusimprove')}</div>
+            <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{t('pageReportabug')}</h1>
+            <p className="mx-auto mt-5 max-w-xl text-base text-muted sm:text-lg">{t('foundSomethingThatIsnT')}</p>
           </div>
         </section>
 
@@ -80,16 +75,13 @@ export default function ReportBugPage() {
               <div className="flex items-start gap-3">
                 <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-red-500" />
                 <p className="text-sm text-foreground/90">
-                  <strong>Security vulnerability?</strong> Please don&apos;t
-                  file a public issue. Email{" "}
+                  <strong>{t('securityVulnerability')}</strong>{t('pleaseDonTFileA')}{" "}
                   <a
                     href={`mailto:${CONTACT_EMAIL}`}
                     className="text-accent hover:underline"
                   >
                     {CONTACT_EMAIL}
-                  </a>{" "}
-                  directly instead.
-                </p>
+                  </a>{" "}{t('directlyInstead')}</p>
               </div>
             </div>
           </AnimateOnScroll>
@@ -127,22 +119,18 @@ export default function ReportBugPage() {
           <AnimateOnScroll delay={200}>
             <div className="mt-10 rounded-xl border border-border bg-surface-2 p-5">
               <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold">
-                <CheckCircle2 className="h-4 w-4 text-accent" />
-                Before you report
-              </h3>
+                <CheckCircle2 className="h-4 w-4 text-accent" />{t('beforeYouReport')}</h3>
               <ul className="space-y-1.5 text-sm text-muted">
-                <li>Search existing issues to avoid duplicates</li>
-                <li>Confirm you&apos;re on the latest version</li>
-                <li>Note your OS and PingRoute version</li>
+                <li>{t('searchExistingIssuesToAvoid')}</li>
+                <li>{t('confirmYouReOnThe')}</li>
+                <li>{t('noteYourOsAndPingroute')}</li>
               </ul>
               <a
                 href={`${GITHUB_URL}/issues`}
                 target="_blank"
                 rel="noreferrer"
                 className="mt-4 inline-block text-sm text-accent hover:underline"
-              >
-                Browse existing issues →
-              </a>
+              >{t('browseExistingIssues')}</a>
             </div>
           </AnimateOnScroll>
         </section>
