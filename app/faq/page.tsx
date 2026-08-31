@@ -1,3 +1,5 @@
+'use client';
+
 import Link from "next/link";
 import { HelpCircle, ShieldCheck, Layers, Download, GitBranch, ArrowRight } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
@@ -5,6 +7,7 @@ import Footer from "@/components/layout/Footer";
 import AccordionItem from "@/components/Accordion";
 import { AnimateOnScroll } from "@/components/motion";
 import { GITHUB_URL, MS_STORE_URL } from "@/lib/links";
+import { useTranslation } from 'react-i18next';
 
 const groups = [
   {
@@ -100,19 +103,15 @@ const groups = [
 ];
 
 export default function FaqPage() {
+  const { t } = useTranslation();
   return (
     <>
       <Navbar />
       <main className="flex-1 pt-16">
         <section className="bg-grid glow border-b border-border">
           <div className="mx-auto max-w-3xl px-6 py-20 text-center sm:py-24">
-            <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-              Frequently Asked Questions
-            </h1>
-            <p className="mx-auto mt-5 max-w-xl text-base text-muted sm:text-lg">
-              Everything about how PingRoute works, what it does with your
-              data, and how to get involved.
-            </p>
+            <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{t('frequentlyAskedQuestions')}</h1>
+            <p className="mx-auto mt-5 max-w-xl text-base text-muted sm:text-lg">{t('everythingAboutHowPingrouteWorks')}</p>
           </div>
         </section>
 
@@ -141,26 +140,20 @@ export default function FaqPage() {
 
           <AnimateOnScroll delay={100}>
             <div className="mt-14 rounded-xl border border-border bg-surface-2 p-6 text-center">
-              <p className="text-sm text-muted">
-                Didn&apos;t find what you were looking for?
-              </p>
+              <p className="text-sm text-muted">{t('didnTFindWhatYou')}</p>
               <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
                 <Link
                   href="/contact"
                   className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
-                >
-                  Contact us
-                  <ArrowRight className="h-3.5 w-3.5" />
+                >{t('pageContactus')}<ArrowRight className="h-3.5 w-3.5" />
                 </Link>
-                <span className="text-border">&middot;</span>
+                <span className="text-border">{t('pageMiddot')}</span>
                 <a
                   href={`${GITHUB_URL}/issues`}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
-                >
-                  Browse GitHub Issues
-                  <ArrowRight className="h-3.5 w-3.5" />
+                >{t('browseGithubIssues')}<ArrowRight className="h-3.5 w-3.5" />
                 </a>
               </div>
             </div>
