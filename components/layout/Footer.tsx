@@ -1,9 +1,12 @@
+'use client';
+
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Mail } from "lucide-react";
 import { GithubIcon } from "@/components/icons";
 import { GITHUB_URL, LICENSE_URL, CONTACT_EMAIL } from "@/lib/links";
+import { useTranslation } from 'react-i18next';
 
 const columns = [
   {
@@ -44,6 +47,7 @@ const columns = [
 ];
 
 export default function Footer() {
+  const { t } = useTranslation();
   const currentYear = new Date().getFullYear();
 
   return (
@@ -54,20 +58,14 @@ export default function Footer() {
             <Link href="/" className="flex items-center gap-2.5">
               <Image
                 src="/images/icon.png"
-                alt="PingRoute"
+                alt={t('footerAltpingroute')}
                 width={26}
                 height={26}
                 className="rounded-md"
               />
-              <span className="text-sm font-semibold tracking-tight">
-                PingRoute
-              </span>
+              <span className="text-sm font-semibold tracking-tight">{t('footerPingroute')}</span>
             </Link>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
-              A modern, multi-flow network diagnostic tool combining
-              traceroute and real-time ping telemetry. 100% local, no
-              analytics.
-            </p>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">{t('aModernMultiFlowNetwork')}</p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <a
                 href={GITHUB_URL}
@@ -75,16 +73,12 @@ export default function Footer() {
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-border px-3.5 py-1.5 text-sm text-foreground/90 transition hover:border-accent/50 hover:text-accent"
               >
-                <GithubIcon className="h-4 w-4" />
-                Star on GitHub
-              </a>
+                <GithubIcon className="h-4 w-4" />{t('footerStarongithub')}</a>
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
                 className="inline-flex items-center gap-2 rounded-full border border-border px-3.5 py-1.5 text-sm text-foreground/90 transition hover:border-accent/50 hover:text-accent"
               >
-                <Mail className="h-4 w-4" />
-                Email
-              </a>
+                <Mail className="h-4 w-4" />{t('footerEmail')}</a>
             </div>
           </div>
 
@@ -95,7 +89,7 @@ export default function Footer() {
               </h4>
               <ul className="mt-4 space-y-2.5 text-sm">
                 {col.links.map((link) =>
-                  "external" in link && link.external ? (
+                  t('footerExternal') in link && link.external ? (
                     <li key={link.name}>
                       <a
                         href={link.href}
@@ -123,8 +117,8 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-border pt-8 text-xs text-muted sm:flex-row">
-          <span>&copy; {currentYear} PingRoute. Open source under LGPL-2.1.</span>
-          <span>Built with Flutter</span>
+          <span>{t('copyPingrouteOpenSourceUnder', { currentYear })}</span>
+          <span>{t('builtWithFlutter')}</span>
         </div>
       </div>
     </footer>
