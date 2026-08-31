@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Play, Pause, Star, Settings } from "lucide-react";
+import { useTranslation } from 'react-i18next';
 
 type Hop = {
   hop: number;
@@ -31,6 +32,7 @@ function jitterValue(v: number, spread: number) {
 }
 
 export default function PingDashboard() {
+  const { t } = useTranslation();
   const [hops, setHops] = useState<Hop[]>(baseHops);
   const [points, setPoints] = useState<number[]>(() =>
     Array.from({ length: 24 }, (_, i) => 8 + Math.sin(i / 2) * 3)
@@ -82,10 +84,8 @@ export default function PingDashboard() {
         >
           {running ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
         </button>
-        <span className="text-xs font-medium text-muted">Target Name / IP</span>
-        <div className="flex items-center gap-1.5 rounded-md border border-border bg-surface px-2.5 py-1 text-xs">
-          example.com
-          <Star className="h-3 w-3 text-accent" fill="currentColor" />
+        <span className="text-xs font-medium text-muted">{t('pingdashboardTargetnameip')}</span>
+        <div className="flex items-center gap-1.5 rounded-md border border-border bg-surface px-2.5 py-1 text-xs">{t('pingdashboardExamplecom')}<Star className="h-3 w-3 text-accent" fill="currentColor" />
         </div>
         <div className="ml-auto flex items-center gap-2">
           <span
@@ -100,7 +100,7 @@ export default function PingDashboard() {
                 hasLoss ? "bg-red-500 animate-blink" : "bg-accent animate-pulse-slow"
               }`}
             />
-            {hasLoss ? "Packet loss detected" : "Live"}
+            {hasLoss ? t('packetLossDetected') : t('pingdashboardLive')}
           </span>
           <Settings className="h-4 w-4 text-muted" />
         </div>
@@ -109,10 +109,10 @@ export default function PingDashboard() {
       {/* Stat cards */}
       <div className="grid grid-cols-2 gap-px bg-border sm:grid-cols-4">
         {[
-          { label: "Hops", value: "12" },
-          { label: "Max latency", value: `${maxLatency}ms` },
-          { label: "Avg latency", value: `${avgLatency}ms` },
-          { label: "Packet loss", value: `${hops[hops.length - 1]?.pl ?? 0}%` },
+          { label: t('pingdashboardLabelhops'), value: "12" },
+          { label: t('labelMaxLatency'), value: t('pingdashboardMs', { maxLatency }) },
+          { label: t('labelAvgLatency'), value: t('pingdashboardMs', { avgLatency }) },
+          { label: t('labelPacketLoss'), value: `${hops[hops.length - 1]?.pl ?? 0}%` },
         ].map((s) => (
           <div key={s.label} className="bg-surface px-4 py-3">
             <div className="text-[11px] text-muted">{s.label}</div>
@@ -129,11 +129,11 @@ export default function PingDashboard() {
           <table className="w-full text-left text-xs">
             <thead>
               <tr className="border-b border-border text-muted">
-                <th className="px-3 py-2 font-medium">Hop</th>
-                <th className="px-3 py-2 font-medium">IP</th>
-                <th className="px-3 py-2 font-medium">Name</th>
-                <th className="px-3 py-2 font-medium">Last</th>
-                <th className="px-3 py-2 font-medium">PL%</th>
+                <th className="px-3 py-2 font-medium">{t('pingdashboardHop')}</th>
+                <th className="px-3 py-2 font-medium">{t('pingdashboardIp')}</th>
+                <th className="px-3 py-2 font-medium">{t('pingdashboardName')}</th>
+                <th className="px-3 py-2 font-medium">{t('pingdashboardLast')}</th>
+                <th className="px-3 py-2 font-medium">{t('pingdashboardPl')}</th>
               </tr>
             </thead>
             <tbody>
@@ -144,7 +144,7 @@ export default function PingDashboard() {
                   <td className="max-w-[110px] truncate px-3 py-2 text-muted">
                     {row.name}
                   </td>
-                  <td className="px-3 py-2 mono-tabular">{row.last.toFixed(1)}ms</td>
+                  <td className="px-3 py-2 mono-tabular">{row.last.toFixed(1)}{t('pingdashboardMs')}</td>
                   <td
                     className={`px-3 py-2 mono-tabular ${
                       row.pl > 0 ? "text-red-500" : "text-accent"
@@ -161,8 +161,8 @@ export default function PingDashboard() {
         {/* Live chart */}
         <div className="flex flex-col justify-between border-t border-border p-4 lg:border-t-0">
           <div className="mb-2 flex items-center justify-between text-[11px] text-muted">
-            <span>Latency</span>
-            <span className="mono-tabular">{tick}s</span>
+            <span>{t('pingdashboardLatency')}</span>
+            <span className="mono-tabular">{t('pingdashboardS', { tick })}</span>
           </div>
           <svg viewBox={`0 0 ${w} ${h}`} className="w-full" preserveAspectRatio="none">
             <defs>
