@@ -1,9 +1,12 @@
+'use client';
+
 import Link from "next/link";
 import { Info, AlertTriangle, Lightbulb, HelpCircle } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import DocsSidebar, { type DocsSection } from "@/components/DocsSidebar";
 import { GITHUB_URL } from "@/lib/links";
+import { useTranslation } from 'react-i18next';
 
 const sections: DocsSection[] = [
   { id: "getting-started", label: "1. Getting Started" },
@@ -99,6 +102,7 @@ function List({ items }: { items: React.ReactNode[] }) {
 }
 
 export default function DocsPage() {
+  const { t } = useTranslation();
   return (
     <>
       <Navbar />
@@ -108,241 +112,119 @@ export default function DocsPage() {
 
           <main className="min-w-0 flex-1 px-6 py-12 lg:px-12">
             <div className="mb-10 border-b border-border pb-8">
-              <h1 className="text-4xl font-semibold tracking-tight">
-                Documentation
-              </h1>
-              <p className="mt-4 max-w-2xl text-muted">
-                Everything you need to install PingRoute, run your first
-                multi-flow trace, and get the most out of the hop inspector
-                and export tools.
-              </p>
+              <h1 className="text-4xl font-semibold tracking-tight">{t('pageDocumentation')}</h1>
+              <p className="mt-4 max-w-2xl text-muted">{t('everythingYouNeedToInstall')}</p>
             </div>
 
-            <H2 id="getting-started">1. Getting Started</H2>
+            <H2 id="getting-started">{t('pageGettingstarted')}</H2>
 
-            <H3 id="installation">1.1 Installation</H3>
-            <P>
-              Windows users can install directly from the Microsoft Store.
-              macOS, Linux, iOS, and Android currently require building from
-              source with the Flutter SDK. See the{" "}
-              <Link href="/download" className="text-accent hover:underline">
-                Download page
-              </Link>{" "}
-              for platform-specific instructions and prerequisites.
-            </P>
+            <H3 id="installation">{t('page1installation')}</H3>
+            <P>{t('windowsUsersCanInstallDirectly')}{" "}
+              <Link href="/download" className="text-accent hover:underline">{t('pageDownloadpage')}</Link>{" "}{t('forPlatformSpecificInstructionsAnd')}</P>
 
-            <H3 id="first-flow">1.2 Your First Flow</H3>
-            <P>
-              On launch, PingRoute opens with an empty flow tab. Type a
-              hostname or IP into the Target Name/IP field, set a ping
-              interval, and press the play button (or{" "}
-              <Code>Cmd/Ctrl + R</Code>) to start probing. Hops populate as
-              traceroute discovers them, and telemetry begins streaming
-              immediately.
-            </P>
-            <Callout type="tip" title="No target yet?">
-              Try a well-known public resolver like <Code>8.8.8.8</Code> or{" "}
-              <Code>1.1.1.1</Code> to see a full trace without needing to
-              know a specific host.
-            </Callout>
+            <H3 id="first-flow">{t('page2yourfirstflow')}</H3>
+            <P>{t('onLaunchPingrouteOpensWith')}{" "}
+              <Code>{t('pageCmdctrlr')}</Code>{t('toStartProbingHopsPopulate')}</P>
+            <Callout type="tip" title={t('titleNoTargetYet')}>{t('tryAWellKnownPublic')}<Code>8.8.8.8</Code>{t('pageOr')}{" "}
+              <Code>1.1.1.1</Code>{t('toSeeAFullTrace')}</Callout>
 
-            <H3 id="interface">1.3 Interface Tour</H3>
+            <H3 id="interface">{t('page3interfacetour')}</H3>
             <List
               items={[
                 <span key="toolbar">
-                  <strong className="text-foreground">Toolbar:</strong> play/pause,
-                  target field, ping interval, latency threshold legend, and
-                  quick-access icons for diagnostics, screenshot, share, and
-                  settings.
-                </span>,
+                  <strong className="text-foreground">{t('pageToolbar')}</strong>{t('playPauseTargetFieldPing')}</span>,
                 <span key="stats">
-                  <strong className="text-foreground">Stat cards:</strong> hop
-                  count, max latency, average latency, last-hop jitter, and
-                  packet loss, updated live.
-                </span>,
+                  <strong className="text-foreground">{t('pageStatcards')}</strong>{t('hopCountMaxLatencyAverage')}</span>,
                 <span key="table">
-                  <strong className="text-foreground">Hop table:</strong> every
-                  hop with IP, resolved name, min/max/avg/last latency, and
-                  packet loss percentage.
-                </span>,
+                  <strong className="text-foreground">{t('pageHoptable')}</strong>{t('everyHopWithIpResolved')}</span>,
                 <span key="chart">
-                  <strong className="text-foreground">Live chart:</strong>{" "}
-                  switchable between latency, jitter, packet loss, and average
-                  latency.
-                </span>,
+                  <strong className="text-foreground">{t('pageLivechart')}</strong>{" "}{t('switchableBetweenLatencyJitterPacket')}</span>,
                 <span key="inspector">
-                  <strong className="text-foreground">Hop Inspector:</strong>{" "}
-                  click any hop number for its full metric breakdown and a
-                  dedicated trend chart.
-                </span>,
+                  <strong className="text-foreground">{t('pageHopinspector')}</strong>{" "}{t('clickAnyHopNumberFor')}</span>,
               ]}
             />
 
-            <H2 id="core-concepts">2. Core Concepts</H2>
+            <H2 id="core-concepts">{t('pageCoreconcepts')}</H2>
 
-            <H3 id="flows-tabs">2.1 Flows & Tabs</H3>
+            <H3 id="flows-tabs">{t('page1flowstabs')}</H3>
             <P>
-              A <strong className="text-foreground">flow</strong> is a single
-              traceroute + ping session against one target. Each flow lives
-              in its own tab — open a new one with{" "}
-              <Code>Cmd/Ctrl + T</Code>, close the active one with{" "}
-              <Code>Cmd/Ctrl + W</Code>, or jump directly to tab 1&ndash;9
-              with <Code>Cmd/Ctrl + 1&ndash;9</Code>.
+              A <strong className="text-foreground">{t('pageFlow')}</strong>{t('isASingleTraceroutePing')}{" "}
+              <Code>{t('pageCmdctrlt')}</Code>{t('closeTheActiveOneWith')}{" "}
+              <Code>{t('pageCmdctrlw')}</Code>{t('orJumpDirectlyToTab')}<Code>{t('pageCmdctrl1ndash9')}</Code>.
             </P>
 
-            <H3 id="views">2.2 Split & Grid Views</H3>
-            <P>
-              Switch between three layouts from the toolbar at the top of the
-              window:
-            </P>
+            <H3 id="views">{t('2SplitGridViews')}</H3>
+            <P>{t('switchBetweenThreeLayoutsFrom')}</P>
             <List
               items={[
                 <span key="tabs">
-                  <strong className="text-foreground">Tabs</strong> — one flow
-                  visible at a time, full detail.
-                </span>,
+                  <strong className="text-foreground">{t('pageTabs')}</strong>{t('oneFlowVisibleAtA')}</span>,
                 <span key="split">
-                  <strong className="text-foreground">2-Flow Split</strong> —
-                  two flows side by side for direct comparison.
-                </span>,
+                  <strong className="text-foreground">{t('pageFlowsplit')}</strong>{t('twoFlowsSideBySide')}</span>,
                 <span key="grid">
-                  <strong className="text-foreground">4-Flow Grid</strong> — a
-                  2x2 matrix. Each pane has a dropdown to assign any open tab
-                  to that slot.
-                </span>,
+                  <strong className="text-foreground">{t('pageFlowgrid')}</strong>{t('a2x2MatrixEachPane')}</span>,
               ]}
             />
 
-            <H3 id="hop-table">2.3 Hop Table</H3>
-            <P>
-              Click any column header (IP, Hop, Name, Min, Max, Avg, Last,
-              PL%) to sort ascending, then descending, then reset. IPv4
-              addresses sort numerically by octet rather than as strings, so{" "}
-              <Code>10.0.0.1</Code> correctly sorts before{" "}
-              <Code>172.16.0.1</Code>. Right-click a header for quick
-              filter/search and sort controls, or right-click a hop row to
-              copy its IP, bookmark it as a target, or launch a new flow
-              probing that specific hop.
-            </P>
+            <H3 id="hop-table">{t('page3hoptable')}</H3>
+            <P>{t('clickAnyColumnHeaderIp')}{" "}
+              <Code>10.0.0.1</Code>{t('correctlySortsBefore')}{" "}
+              <Code>172.16.0.1</Code>{t('rightClickAHeaderFor')}</P>
 
-            <H3 id="hop-inspector">2.4 Hop Inspector</H3>
-            <P>
-              Selecting a hop opens the Hop Inspector: jitter, latency,
-              min/max, domain name, and packets sent/received for that hop
-              specifically, with its own trend chart. Use the Timeframe
-              Timeline to scrub through a flow&apos;s history, or the
-              Incident Log to review automatically tracked packet loss and
-              latency spike events.
-            </P>
+            <H3 id="hop-inspector">{t('page4hopinspector')}</H3>
+            <P>{t('selectingAHopOpensThe')}</P>
 
-            <H3 id="ip-info">2.5 IP Geolocation</H3>
-            <P>
-              Open the IP Info card on any hop to resolve it further: a map
-              of the approximate location, ASN, ISP/organization, anycast
-              status, and city, region, and country. Useful for spotting
-              which network operator a slow hop belongs to without leaving
-              the app.
-            </P>
+            <H3 id="ip-info">{t('page5ipgeolocation')}</H3>
+            <P>{t('openTheIpInfoCard')}</P>
 
-            <H3 id="charts">2.6 Charts & Timeline</H3>
-            <P>
-              The live chart panel switches between latency, packet loss,
-              jitter, and average latency per flow. Charts update in real
-              time as new ping results arrive at the configured interval.
-            </P>
+            <H3 id="charts">{t('6ChartsTimeline')}</H3>
+            <P>{t('theLiveChartPanelSwitches')}</P>
 
-            <H2 id="advanced">3. Advanced Usage</H2>
+            <H2 id="advanced">{t('pageAdvancedusage')}</H2>
 
-            <H3 id="target-directory">3.1 Target Directory</H3>
-            <P>
-              Press <Code>Cmd/Ctrl + D</Code> to open the Target Directory.
-              Save frequently tested hosts with custom labels and favorite
-              pins; PingRoute tracks ping counters and last-tested
-              timestamps automatically. A LIFO history dropdown in the
-              target bar gives instant access to recent targets without
-              saving them permanently.
-            </P>
+            <H3 id="target-directory">{t('1TargetDirectory')}</H3>
+            <P>{t('pagePress')}<Code>{t('pageCmdctrld')}</Code>{t('toOpenTheTargetDirectory')}</P>
 
-            <H3 id="exporting">3.2 Exporting Data</H3>
-            <P>
-              Press <Code>Cmd/Ctrl + E</Code> to open the export dialog.
-              Three formats are available:
-            </P>
+            <H3 id="exporting">{t('page2exportingdata')}</H3>
+            <P>{t('pagePress')}<Code>{t('pageCmdctrle')}</Code>{t('toOpenTheExportDialog')}</P>
             <List
               items={[
                 <span key="ascii">
-                  <strong className="text-foreground">MTR ASCII</strong> —
-                  clean terminal-style formatted traceroute tables.
-                </span>,
+                  <strong className="text-foreground">{t('pageMtrascii')}</strong>{t('cleanTerminalStyleFormattedTraceroute')}</span>,
                 <span key="csv">
-                  <strong className="text-foreground">CSV</strong> — ready
-                  for spreadsheet analysis and time-series logging.
-                </span>,
+                  <strong className="text-foreground">{t('pageCsv')}</strong>{t('readyForSpreadsheetAnalysisAnd')}</span>,
                 <span key="json">
-                  <strong className="text-foreground">JSON</strong> —
-                  structured telemetry for automated pipelines.
-                </span>,
+                  <strong className="text-foreground">{t('pageJson')}</strong>{t('structuredTelemetryForAutomatedPipelines')}</span>,
               ]}
             />
-            <P>
-              You can also capture and share a snapshot of any flow directly
-              from the toolbar&apos;s share icon.
-            </P>
+            <P>{t('youCanAlsoCaptureAnd')}</P>
 
-            <H3 id="diagnostics">3.3 System Diagnostics</H3>
-            <P>
-              Press <Code>Cmd/Ctrl + Shift + N</Code> to open System Network
-              Diagnostics: active network interfaces, default gateway, DNS
-              servers, and overall connectivity — useful context before you
-              even start a trace.
-            </P>
+            <H3 id="diagnostics">{t('3SystemDiagnostics')}</H3>
+            <P>{t('pagePress')}<Code>{t('pageCmdctrlshiftn')}</Code>{t('toOpenSystemNetworkDiagnostics')}</P>
 
-            <H2 id="troubleshooting">4. Troubleshooting</H2>
-            <Callout type="warning" title="Hops showing no data">
-              Some hops along a route may not respond to probes at all
-              (routers configured to drop or rate-limit ICMP) — this shows
-              as dashes in the table and is normal, not a bug. As long as
-              later hops resolve, the trace is working correctly.
-            </Callout>
-            <Callout type="info" title="Elevated permissions">
-              Depending on your platform, ping and traceroute may need
-              elevated network permissions to open raw sockets. If probing
-              fails immediately on launch, check your OS&apos;s network
-              permission prompts.
-            </Callout>
-            <P>
-              For anything not covered here, search{" "}
+            <H2 id="troubleshooting">{t('troubleshooting')}</H2>
+            <Callout type="warning" title={t('titleHopsShowingNoData')}>{t('someHopsAlongARoute')}</Callout>
+            <Callout type="info" title={t('titleElevatedPermissions')}>{t('dependingOnYourPlatformPing')}</Callout>
+            <P>{t('forAnythingNotCoveredHere')}{" "}
               <a
                 href={`${GITHUB_URL}/issues`}
                 target="_blank"
                 rel="noreferrer"
                 className="text-accent hover:underline"
-              >
-                existing GitHub issues
-              </a>{" "}
-              before filing a new one.
-            </P>
+              >{t('existingGithubIssues')}</a>{" "}{t('beforeFilingANewOne')}</P>
 
             <div className="mt-14 rounded-xl border border-border bg-surface-2 p-6 text-center">
               <h3 className="flex items-center justify-center gap-2 text-sm font-semibold">
-                <HelpCircle className="h-4 w-4 text-accent" />
-                Need more help?
-              </h3>
+                <HelpCircle className="h-4 w-4 text-accent" />{t('pageNeedmorehelp')}</h3>
               <div className="mt-3 flex flex-wrap items-center justify-center gap-4 text-sm">
-                <Link href="/faq" className="text-accent hover:underline">
-                  FAQ
-                </Link>
-                <span className="text-border">&middot;</span>
-                <Link href="/contact" className="text-accent hover:underline">
-                  Contact
-                </Link>
-                <span className="text-border">&middot;</span>
+                <Link href="/faq" className="text-accent hover:underline">{t('pageFaq')}</Link>
+                <span className="text-border">{t('pageMiddot')}</span>
+                <Link href="/contact" className="text-accent hover:underline">{t('pageContact')}</Link>
+                <span className="text-border">{t('pageMiddot')}</span>
                 <Link
                   href="/report-bug"
                   className="text-accent hover:underline"
-                >
-                  Report a Bug
-                </Link>
+                >{t('pageReportabug')}</Link>
               </div>
             </div>
           </main>

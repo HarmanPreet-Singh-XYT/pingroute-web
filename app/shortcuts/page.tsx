@@ -1,6 +1,9 @@
+'use client';
+
 import { Layers, Play, Settings2, Compass } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { useTranslation } from 'react-i18next';
 
 const groups = [
   {
@@ -46,20 +49,15 @@ function Kbd({ children }: { children: React.ReactNode }) {
 }
 
 export default function ShortcutsPage() {
+  const { t } = useTranslation();
   return (
     <>
       <Navbar />
       <main className="flex-1 pt-16">
         <section className="bg-grid glow border-b border-border">
           <div className="mx-auto max-w-3xl px-6 py-20 text-center sm:py-24">
-            <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-              Keyboard Shortcuts
-            </h1>
-            <p className="mx-auto mt-5 max-w-xl text-base text-muted sm:text-lg">
-              Every core action in PingRoute has a shortcut, so managing
-              flows never interrupts watching the data. On Windows and
-              Linux, use Ctrl in place of Cmd.
-            </p>
+            <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{t('keyboardShortcuts')}</h1>
+            <p className="mx-auto mt-5 max-w-xl text-base text-muted sm:text-lg">{t('everyCoreActionInPingroute')}</p>
           </div>
         </section>
 
@@ -94,9 +92,7 @@ export default function ShortcutsPage() {
         {/* Quick workflow */}
         <section className="border-t border-border bg-surface/40">
           <div className="mx-auto max-w-3xl px-6 py-20">
-            <h2 className="text-2xl font-semibold tracking-tight">
-              A typical workflow
-            </h2>
+            <h2 className="text-2xl font-semibold tracking-tight">{t('aTypicalWorkflow')}</h2>
             <ol className="mt-6 space-y-5">
               {[
                 {
